@@ -33,7 +33,8 @@ export default function DiagramFlow({ diagram, accentClass }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18 + laneIndex * 0.12, duration: 0.45 }}
-          className="rounded-md border border-white/10 bg-white/[0.045] p-4 shadow-neon backdrop-blur-xl"
+          style={{ animationDelay: `${laneIndex * 0.55}s` }}
+          className="floating-panel rounded-md border border-white/10 bg-white/[0.045] p-4 shadow-neon backdrop-blur-xl"
         >
           <div className="mb-4 flex items-center justify-between gap-3">
             <span className={`h-px flex-1 bg-gradient-to-r ${accentClass} opacity-60`} />
@@ -48,7 +49,10 @@ export default function DiagramFlow({ diagram, accentClass }) {
 
               return (
                 <div key={`${lane.label}-${step.label}`} className="grid gap-3 md:grid-cols-[1fr_auto]">
-                  <div className="relative min-h-[112px] overflow-hidden rounded-md border border-cyan-300/20 bg-ink/60 p-4">
+                  <div
+                    className="mini-bounce relative min-h-[112px] overflow-hidden rounded-md border border-cyan-300/20 bg-ink/60 p-4"
+                    style={{ animationDelay: `${index * 0.24}s` }}
+                  >
                     <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accentClass}`} />
                     <div className="flex h-full flex-col justify-between gap-4">
                       <div className="flex items-center gap-3">

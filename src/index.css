@@ -42,10 +42,1210 @@ button {
     linear-gradient(65deg, transparent 0 58%, rgba(45, 226, 230, 0.14) 58% 58.35%, transparent 58.35% 100%);
 }
 
+.scene-wash {
+  transition: background 0.45s ease;
+}
+
+.scene-stars {
+  background:
+    radial-gradient(circle at 19% 23%, rgba(45, 226, 230, 0.2), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(255, 79, 216, 0.18), transparent 28%),
+    linear-gradient(135deg, #050816 0%, #071426 48%, #160a2b 100%);
+}
+
+.scene-matrix {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(124, 255, 107, 0.2), transparent 30%),
+    linear-gradient(120deg, #03100c 0%, #04131d 46%, #080817 100%);
+}
+
+.scene-blackhole {
+  background:
+    radial-gradient(circle at 78% 34%, rgba(255, 79, 216, 0.18), transparent 26%),
+    radial-gradient(circle at 64% 54%, rgba(45, 226, 230, 0.14), transparent 32%),
+    linear-gradient(140deg, #030612 0%, #10051c 58%, #030612 100%);
+}
+
+.scene-neural {
+  background:
+    radial-gradient(circle at 72% 25%, rgba(124, 255, 107, 0.13), transparent 24%),
+    linear-gradient(120deg, #03111b 0%, #080827 48%, #15081f 100%);
+}
+
+.scene-orbit {
+  background:
+    radial-gradient(circle at 65% 50%, rgba(45, 226, 230, 0.18), transparent 34%),
+    linear-gradient(110deg, #050816 0%, #061529 48%, #111033 100%);
+}
+
+.scene-radar {
+  background:
+    radial-gradient(circle at 72% 52%, rgba(124, 255, 107, 0.16), transparent 31%),
+    linear-gradient(130deg, #03100d 0%, #061923 48%, #0e1023 100%);
+}
+
+.scene-circuit {
+  background:
+    radial-gradient(circle at 16% 75%, rgba(45, 226, 230, 0.18), transparent 30%),
+    linear-gradient(135deg, #050816 0%, #08182a 52%, #11071d 100%);
+}
+
+.scene-scanner {
+  background:
+    radial-gradient(circle at 82% 28%, rgba(255, 209, 102, 0.14), transparent 28%),
+    linear-gradient(120deg, #08101e 0%, #061428 48%, #17091d 100%);
+}
+
+.scene-shield {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(124, 255, 107, 0.18), transparent 30%),
+    linear-gradient(130deg, #03100c 0%, #071a21 54%, #091123 100%);
+}
+
+.scene-database {
+  background:
+    radial-gradient(circle at 78% 52%, rgba(45, 226, 230, 0.22), transparent 30%),
+    linear-gradient(120deg, #050816 0%, #071426 48%, #150b2a 100%);
+}
+
+.scene-glitch {
+  background:
+    radial-gradient(circle at 70% 34%, rgba(255, 79, 216, 0.2), transparent 28%),
+    linear-gradient(120deg, #080713 0%, #12091b 50%, #031727 100%);
+}
+
+.scene-hex {
+  background:
+    radial-gradient(circle at 74% 24%, rgba(139, 92, 246, 0.2), transparent 32%),
+    linear-gradient(135deg, #050816 0%, #0a1026 48%, #160a2b 100%);
+}
+
+.scene-aurora {
+  background:
+    radial-gradient(circle at 15% 75%, rgba(124, 255, 107, 0.15), transparent 34%),
+    linear-gradient(120deg, #030912 0%, #07172a 48%, #170724 100%);
+}
+
+.scene-nova {
+  background:
+    radial-gradient(circle at 71% 47%, rgba(45, 226, 230, 0.26), transparent 34%),
+    linear-gradient(140deg, #050816 0%, #081529 50%, #1b0924 100%);
+}
+
+.star-nebula {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(45, 226, 230, 0.3), transparent 20%),
+    radial-gradient(circle at 74% 32%, rgba(139, 92, 246, 0.24), transparent 24%),
+    radial-gradient(circle at 52% 80%, rgba(255, 79, 216, 0.18), transparent 26%);
+  animation: nebulaDrift 18s ease-in-out infinite;
+}
+
+.comet {
+  position: absolute;
+  height: 2px;
+  width: 260px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(45, 226, 230, 0.8), transparent);
+  box-shadow: 0 0 22px rgba(45, 226, 230, 0.7);
+  opacity: 0;
+  transform: rotate(-21deg);
+  animation: cometSweep 5.8s linear infinite;
+}
+
+.comet-a {
+  left: -22%;
+  top: 18%;
+}
+
+.comet-b {
+  left: -28%;
+  top: 52%;
+  animation-delay: 1.9s;
+  animation-duration: 7s;
+}
+
+.comet-c {
+  left: -20%;
+  top: 76%;
+  animation-delay: 3.5s;
+  animation-duration: 8.4s;
+}
+
+.matrix-rain {
+  color: rgba(124, 255, 107, 0.68);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  mask-image: linear-gradient(90deg, black 0 82%, transparent 100%);
+  opacity: 0.78;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -62vh;
+  white-space: pre;
+  line-height: 1.16;
+  text-shadow:
+    0 0 8px rgba(124, 255, 107, 0.82),
+    0 0 18px rgba(45, 226, 230, 0.24);
+  animation: matrixFall 9s linear infinite;
+}
+
+.neural-field {
+  opacity: 0.82;
+}
+
+.neural-lines {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  filter: drop-shadow(0 0 14px rgba(45, 226, 230, 0.36));
+}
+
+.neural-lines path {
+  fill: none;
+  stroke: rgba(45, 226, 230, 0.42);
+  stroke-width: 0.32;
+  stroke-dasharray: 10 8;
+  animation: neuralTrace 4.5s linear infinite;
+}
+
+.neural-lines path:nth-child(2) {
+  stroke: rgba(255, 79, 216, 0.36);
+  animation-delay: -1.2s;
+}
+
+.neural-lines path:nth-child(3) {
+  stroke: rgba(124, 255, 107, 0.34);
+  animation-delay: -2.3s;
+}
+
+.neural-node {
+  position: absolute;
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+  background: rgba(45, 226, 230, 0.8);
+  box-shadow: 0 0 20px rgba(45, 226, 230, 0.62);
+  animation: nodePulse 2.4s ease-in-out infinite;
+}
+
+.orbit-system {
+  position: absolute;
+  right: 8vw;
+  top: 17vh;
+  height: min(46vw, 550px);
+  width: min(46vw, 550px);
+  opacity: 0.82;
+  filter: drop-shadow(0 0 26px rgba(45, 226, 230, 0.24));
+}
+
+.orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 12%;
+  width: 12%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(45, 226, 230, 0.95), rgba(139, 92, 246, 0.28) 58%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: signalPulse 2s ease-in-out infinite;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 50%;
+  height: 72%;
+  width: 72%;
+  border: 1px solid rgba(45, 226, 230, 0.32);
+  border-radius: 999px;
+  transform: translate(-50%, -50%) rotateX(62deg) rotateZ(0deg);
+  animation: orbitRotate 9s linear infinite;
+}
+
+.orbit-ring-b {
+  height: 92%;
+  width: 92%;
+  border-color: rgba(255, 79, 216, 0.28);
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+
+.orbit-ring-c {
+  height: 54%;
+  width: 54%;
+  border-color: rgba(124, 255, 107, 0.24);
+  animation-duration: 6.5s;
+}
+
+.orbit-ring span {
+  position: absolute;
+  right: 8%;
+  top: 48%;
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+  background: #2de2e6;
+  box-shadow: 0 0 18px rgba(45, 226, 230, 0.8);
+}
+
+.radar-system {
+  position: absolute;
+  right: 8vw;
+  top: 13vh;
+  height: min(45vw, 520px);
+  width: min(45vw, 520px);
+  border-radius: 999px;
+  opacity: 0.82;
+}
+
+.radar-circle {
+  position: absolute;
+  inset: 50%;
+  border: 1px solid rgba(124, 255, 107, 0.24);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.radar-one {
+  height: 32%;
+  width: 32%;
+}
+
+.radar-two {
+  height: 58%;
+  width: 58%;
+}
+
+.radar-three {
+  height: 84%;
+  width: 84%;
+}
+
+.radar-sweep {
+  position: absolute;
+  inset: 8%;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, rgba(124, 255, 107, 0.36), transparent 22%, transparent);
+  animation: radarSpin 3.2s linear infinite;
+}
+
+.radar-blip {
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  border-radius: 999px;
+  background: rgba(124, 255, 107, 0.86);
+  box-shadow: 0 0 18px rgba(124, 255, 107, 0.7);
+  animation: radarBlip 1.6s ease-in-out infinite;
+}
+
+.blip-a {
+  left: 64%;
+  top: 35%;
+}
+
+.blip-b {
+  left: 30%;
+  top: 63%;
+  animation-delay: 0.6s;
+}
+
+.blip-c {
+  left: 76%;
+  top: 70%;
+  animation-delay: 1s;
+}
+
+.circuit-board {
+  background-image:
+    linear-gradient(90deg, transparent 0 12%, rgba(45, 226, 230, 0.2) 12% 12.2%, transparent 12.2% 100%),
+    linear-gradient(0deg, transparent 0 22%, rgba(124, 255, 107, 0.16) 22% 22.2%, transparent 22.2% 100%),
+    radial-gradient(circle at 18% 28%, rgba(45, 226, 230, 0.36) 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 58%, rgba(255, 79, 216, 0.32) 0 2px, transparent 3px);
+  background-size: 210px 130px, 180px 160px, 190px 160px, 230px 190px;
+  animation: circuitPan 10s linear infinite;
+  opacity: 0.8;
+}
+
+.signal-trace {
+  position: absolute;
+  height: 2px;
+  width: 34vw;
+  background: linear-gradient(90deg, transparent, rgba(45, 226, 230, 0.9), transparent);
+  box-shadow: 0 0 14px rgba(45, 226, 230, 0.56);
+  animation: traceMove 3.8s ease-in-out infinite;
+}
+
+.trace-a {
+  left: 9%;
+  top: 22%;
+}
+
+.trace-b {
+  right: 10%;
+  top: 52%;
+  animation-delay: 1.2s;
+}
+
+.trace-c {
+  left: 22%;
+  top: 78%;
+  animation-delay: 2s;
+}
+
+.scanner-grid {
+  background-image:
+    linear-gradient(rgba(255, 209, 102, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 209, 102, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: scannerGrid 7s linear infinite;
+  opacity: 0.5;
+}
+
+.scanner-beam {
+  position: absolute;
+  inset: -20% auto auto -10%;
+  height: 140%;
+  width: 18vw;
+  background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.22), transparent);
+  transform: skewX(-16deg);
+  animation: scannerBeam 4.8s linear infinite;
+}
+
+.beam-b {
+  animation-delay: 2.2s;
+  background: linear-gradient(90deg, transparent, rgba(45, 226, 230, 0.18), transparent);
+}
+
+.scanner-panel {
+  position: absolute;
+  border: 1px solid rgba(255, 209, 102, 0.22);
+  background: rgba(255, 209, 102, 0.035);
+  animation: panelFloat 4s ease-in-out infinite;
+}
+
+.panel-a {
+  right: 8%;
+  top: 18%;
+  height: 180px;
+  width: 280px;
+}
+
+.panel-b {
+  right: 16%;
+  bottom: 12%;
+  height: 130px;
+  width: 220px;
+  animation-delay: 1.4s;
+}
+
+.shield-aura {
+  position: absolute;
+  right: 11vw;
+  top: 15vh;
+  height: min(42vw, 510px);
+  width: min(42vw, 510px);
+}
+
+.shield-ring {
+  position: absolute;
+  inset: 50%;
+  border: 1px solid rgba(124, 255, 107, 0.32);
+  border-radius: 35% 35% 45% 45%;
+  transform: translate(-50%, -50%);
+  animation: shieldPulse 2.8s ease-in-out infinite;
+}
+
+.shield-ring-a {
+  height: 74%;
+  width: 54%;
+}
+
+.shield-ring-b {
+  height: 94%;
+  width: 72%;
+  border-color: rgba(45, 226, 230, 0.24);
+  animation-delay: 0.8s;
+}
+
+.shield-mark {
+  position: absolute;
+  inset: 22% 32%;
+  clip-path: polygon(50% 0, 84% 13%, 78% 68%, 50% 100%, 22% 68%, 16% 13%);
+  background: linear-gradient(160deg, rgba(124, 255, 107, 0.28), rgba(45, 226, 230, 0.1));
+  border: 1px solid rgba(124, 255, 107, 0.3);
+  animation: miniBounce 3s ease-in-out infinite;
+}
+
+.database-tower {
+  position: absolute;
+  right: 11vw;
+  top: 22vh;
+  display: grid;
+  gap: 16px;
+  width: 280px;
+  opacity: 0.84;
+}
+
+.database-tower span {
+  display: block;
+  height: 42px;
+  border: 1px solid rgba(45, 226, 230, 0.32);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(45, 226, 230, 0.2), rgba(45, 226, 230, 0.04));
+  box-shadow: 0 18px 0 rgba(45, 226, 230, 0.08), 0 0 22px rgba(45, 226, 230, 0.22);
+  animation: databasePulse 2.6s ease-in-out infinite;
+}
+
+.database-tower span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.database-tower span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.database-tower span:nth-child(4) {
+  animation-delay: 0.75s;
+}
+
+.database-tower span:nth-child(5) {
+  animation-delay: 1s;
+}
+
+.data-bars {
+  position: absolute;
+  left: 5%;
+  top: 8%;
+  height: 84%;
+  width: 42%;
+  opacity: 0.38;
+}
+
+.data-bars span {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(45, 226, 230, 0.9), transparent);
+  animation: dataBar 2.4s ease-in-out infinite;
+}
+
+.glitch-field {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 79, 216, 0.08) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgba(45, 226, 230, 0.07) 0 1px, transparent 1px 17px);
+  animation: glitchJitter 1.4s steps(2, end) infinite;
+  opacity: 0.8;
+}
+
+.glitch-slice {
+  position: absolute;
+  height: 28px;
+  width: 38vw;
+  background: linear-gradient(90deg, transparent, rgba(255, 79, 216, 0.28), rgba(45, 226, 230, 0.2), transparent);
+  mix-blend-mode: screen;
+  animation: glitchSlice 1.6s steps(2, end) infinite;
+}
+
+.slice-a {
+  left: 5%;
+  top: 22%;
+}
+
+.slice-b {
+  right: 8%;
+  top: 38%;
+  animation-delay: 0.4s;
+}
+
+.slice-c {
+  left: 18%;
+  top: 64%;
+  animation-delay: 0.8s;
+}
+
+.slice-d {
+  right: 18%;
+  top: 78%;
+  animation-delay: 1.2s;
+}
+
+.hex-field {
+  opacity: 0.86;
+}
+
+.hex-cell {
+  position: absolute;
+  height: 42px;
+  width: 48px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  background: rgba(139, 92, 246, 0.045);
+  box-shadow: inset 0 0 16px rgba(45, 226, 230, 0.1);
+  animation: hexPulse 3s ease-in-out infinite;
+}
+
+.aurora-ribbon {
+  position: absolute;
+  left: -18%;
+  width: 140%;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.56;
+  transform: rotate(-9deg);
+  animation: auroraFlow 8s ease-in-out infinite;
+}
+
+.ribbon-a {
+  top: 18%;
+  height: 140px;
+  background: linear-gradient(90deg, transparent, rgba(124, 255, 107, 0.46), rgba(45, 226, 230, 0.28), transparent);
+}
+
+.ribbon-b {
+  top: 44%;
+  height: 110px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.46), rgba(255, 79, 216, 0.3), transparent);
+  animation-delay: 1.6s;
+}
+
+.ribbon-c {
+  top: 67%;
+  height: 90px;
+  background: linear-gradient(90deg, transparent, rgba(45, 226, 230, 0.34), rgba(124, 255, 107, 0.22), transparent);
+  animation-delay: 3s;
+}
+
+.nova-system {
+  position: absolute;
+  right: 10vw;
+  top: 18vh;
+  height: min(42vw, 500px);
+  width: min(42vw, 500px);
+  opacity: 0.82;
+}
+
+.nova-core {
+  position: absolute;
+  inset: 50%;
+  height: 24%;
+  width: 24%;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff, rgba(45, 226, 230, 0.9) 24%, rgba(139, 92, 246, 0.2) 58%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: novaPulse 2.4s ease-in-out infinite;
+}
+
+.nova-ring {
+  position: absolute;
+  inset: 50%;
+  border: 1px solid rgba(45, 226, 230, 0.32);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  animation: novaExpand 3.8s ease-out infinite;
+}
+
+.nova-ring-b {
+  animation-delay: 1.6s;
+  border-color: rgba(255, 79, 216, 0.26);
+}
+
+.nova-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 2px;
+  width: 80%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(45, 226, 230, 0.7), transparent);
+  animation: novaRay 3.2s ease-in-out infinite;
+}
+
+.ray-a {
+  transform: rotate(12deg);
+}
+
+.ray-b {
+  transform: rotate(128deg);
+  animation-delay: 0.5s;
+}
+
+.ray-c {
+  transform: rotate(248deg);
+  animation-delay: 1s;
+}
+
+
+.black-hole-system {
+  position: absolute;
+  right: 7vw;
+  top: 15vh;
+  height: min(42vw, 520px);
+  width: min(42vw, 520px);
+  opacity: 0.72;
+  transform: rotate(-11deg);
+  filter: drop-shadow(0 0 34px rgba(45, 226, 230, 0.24));
+}
+
+.black-hole-core,
+.black-hole-disk,
+.black-hole-ring {
+  position: absolute;
+  inset: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+}
+
+.black-hole-core {
+  height: 31%;
+  width: 31%;
+  background:
+    radial-gradient(circle, #000 0 42%, rgba(5, 8, 22, 0.96) 43% 61%, transparent 62%),
+    radial-gradient(circle, rgba(45, 226, 230, 0.18), transparent 72%);
+  box-shadow:
+    0 0 18px rgba(0, 0, 0, 0.95),
+    0 0 38px rgba(45, 226, 230, 0.42),
+    0 0 70px rgba(139, 92, 246, 0.28);
+  animation: blackHolePulse 2.8s ease-in-out infinite;
+}
+
+.black-hole-disk {
+  height: 56%;
+  width: 114%;
+  border: 2px solid transparent;
+  background:
+    conic-gradient(from 0deg, transparent, rgba(45, 226, 230, 0.72), rgba(255, 79, 216, 0.52), transparent, rgba(124, 255, 107, 0.35), transparent)
+    border-box;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.82;
+  animation: vortexSpin 6s linear infinite;
+}
+
+.disk-b {
+  height: 40%;
+  width: 96%;
+  opacity: 0.54;
+  animation-duration: 3.8s;
+  animation-direction: reverse;
+}
+
+.black-hole-ring {
+  border: 1px solid rgba(45, 226, 230, 0.24);
+  box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.15);
+}
+
+.ring-a {
+  height: 67%;
+  width: 67%;
+  animation: vortexSpin 10s linear infinite reverse;
+}
+
+.ring-b {
+  height: 86%;
+  width: 86%;
+  border-color: rgba(255, 79, 216, 0.18);
+  animation: vortexSpin 16s linear infinite;
+}
+
 .corner-frame {
   position: absolute;
   height: 74px;
   width: 74px;
+}
+
+.starfield span {
+  animation-name: starDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.meteor {
+  position: absolute;
+  height: 1px;
+  width: 240px;
+  background: linear-gradient(90deg, transparent, rgba(45, 226, 230, 1), rgba(255, 255, 255, 0.9), transparent);
+  opacity: 0;
+  transform: rotate(-18deg);
+  animation: meteorSweep 6.5s linear infinite;
+  box-shadow: 0 0 18px rgba(45, 226, 230, 0.55);
+}
+
+.meteor-one {
+  left: -15%;
+  top: 18%;
+}
+
+.meteor-two {
+  left: -20%;
+  top: 54%;
+  animation-delay: 1.8s;
+  animation-duration: 8.5s;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.75), transparent);
+}
+
+.meteor-three {
+  left: -18%;
+  top: 76%;
+  animation-delay: 3.7s;
+  animation-duration: 9s;
+  background: linear-gradient(90deg, transparent, rgba(255, 79, 216, 0.68), transparent);
+}
+
+.floating-panel {
+  animation: panelFloat 4.8s ease-in-out infinite;
+}
+
+.hero-panel {
+  animation-duration: 5.8s;
+}
+
+.mini-bounce {
+  animation: miniBounce 3.2s ease-in-out infinite;
+}
+
+.signal-dot {
+  animation: signalPulse 1.8s ease-in-out infinite;
+}
+
+.hud-badge {
+  animation: hudFlicker 2.6s steps(2, end) infinite;
+}
+
+.kinetic-title {
+  text-shadow:
+    0 0 18px rgba(45, 226, 230, 0.14),
+    0 0 32px rgba(139, 92, 246, 0.12);
+  animation: titleGlow 3.4s ease-in-out infinite;
+}
+
+.energy-line {
+  animation: energyPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes matrixFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -15vh, 0);
+  }
+  12% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 138vh, 0);
+  }
+}
+
+@keyframes vortexSpin {
+  0% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+@keyframes blackHolePulse {
+  0%,
+  100% {
+    scale: 0.96;
+    opacity: 0.82;
+  }
+  50% {
+    scale: 1.06;
+    opacity: 1;
+  }
+}
+
+@keyframes panelFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes miniBounce {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes signalPulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.82;
+  }
+  50% {
+    scale: 1.55;
+    opacity: 1;
+  }
+}
+
+@keyframes hudFlicker {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(45, 226, 230, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(124, 255, 107, 0.24);
+  }
+}
+
+@keyframes titleGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(45, 226, 230, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(45, 226, 230, 0.22));
+  }
+}
+
+@keyframes energyPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    width: 2.5rem;
+  }
+  50% {
+    opacity: 1;
+    width: 4rem;
+  }
+}
+
+@keyframes starDrift {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  45% {
+    opacity: 0.92;
+    transform: translate3d(18px, -12px, 0) scale(1.25);
+  }
+}
+
+@keyframes meteorSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10vw, 0, 0) rotate(-18deg);
+  }
+  8% {
+    opacity: 0.9;
+  }
+  28% {
+    opacity: 0;
+    transform: translate3d(125vw, 34vh, 0) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(125vw, 34vh, 0) rotate(-18deg);
+  }
+}
+
+@keyframes nebulaDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes cometSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10vw, 0, 0) rotate(-21deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 0;
+    transform: translate3d(126vw, 42vh, 0) rotate(-21deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(126vw, 42vh, 0) rotate(-21deg);
+  }
+}
+
+@keyframes neuralTrace {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes orbitRotate {
+  0% {
+    transform: translate(-50%, -50%) rotateX(62deg) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(62deg) rotateZ(360deg);
+  }
+}
+
+@keyframes radarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radarBlip {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes circuitPan {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 210px 130px, -180px 160px, 190px -160px, -230px 190px;
+  }
+}
+
+@keyframes traceMove {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translateX(-12%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(20%);
+  }
+}
+
+@keyframes scannerGrid {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes scannerBeam {
+  0% {
+    opacity: 0;
+    transform: translateX(-12vw) skewX(-16deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.2;
+    transform: translateX(118vw) skewX(-16deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(118vw) skewX(-16deg);
+  }
+}
+
+@keyframes shieldPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes databasePulse {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dataBar {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(22%);
+  }
+}
+
+@keyframes glitchJitter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -4px, 0);
+  }
+}
+
+@keyframes glitchSlice {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translateX(-6%);
+  }
+  35% {
+    opacity: 0.8;
+    transform: translateX(8%);
+  }
+  70% {
+    opacity: 0.28;
+    transform: translateX(-2%);
+  }
+}
+
+@keyframes hexPulse {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes auroraFlow {
+  0%,
+  100% {
+    transform: translateX(-4%) rotate(-9deg) scaleY(1);
+  }
+  50% {
+    transform: translateX(8%) rotate(-4deg) scaleY(1.18);
+  }
+}
+
+@keyframes novaPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes novaExpand {
+  0% {
+    height: 22%;
+    width: 22%;
+    opacity: 0.9;
+  }
+  100% {
+    height: 106%;
+    width: 106%;
+    opacity: 0;
+  }
+}
+
+@keyframes novaRay {
+  0%,
+  100% {
+    opacity: 0.16;
+    scale: 0.72 1;
+  }
+  50% {
+    opacity: 0.85;
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matrix-column,
+  .black-hole-core,
+  .black-hole-disk,
+  .black-hole-ring,
+  .starfield span,
+  .meteor,
+  .comet,
+  .star-nebula,
+  .neural-lines path,
+  .neural-node,
+  .orbit-ring,
+  .orbit-core,
+  .radar-sweep,
+  .radar-blip,
+  .circuit-board,
+  .signal-trace,
+  .scanner-grid,
+  .scanner-beam,
+  .scanner-panel,
+  .shield-ring,
+  .shield-mark,
+  .database-tower span,
+  .data-bars span,
+  .glitch-field,
+  .glitch-slice,
+  .hex-cell,
+  .aurora-ribbon,
+  .nova-core,
+  .nova-ring,
+  .nova-ray,
+  .floating-panel,
+  .mini-bounce,
+  .signal-dot,
+  .hud-badge,
+  .kinetic-title,
+  .energy-line {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
 }
 
 @media (max-width: 900px) {

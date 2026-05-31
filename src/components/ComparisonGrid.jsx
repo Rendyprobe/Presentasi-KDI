@@ -5,7 +5,7 @@ export default function ComparisonGrid({ rows }) {
   if (!rows?.length) return null;
 
   return (
-    <div className="overflow-hidden rounded-md border border-white/10 bg-white/[0.045] shadow-violet backdrop-blur-xl">
+    <div className="floating-panel overflow-hidden rounded-md border border-white/10 bg-white/[0.045] shadow-violet backdrop-blur-xl">
       <div className="grid grid-cols-[.86fr_1fr_1fr] border-b border-white/10 bg-white/[0.06] text-sm font-semibold text-slate-200">
         <div className="p-4">Aspek</div>
         <div className="flex items-center gap-2 border-l border-white/10 p-4 text-cyan">

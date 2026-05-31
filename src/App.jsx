@@ -1,6 +1,7 @@
 import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Controls from "./components/Controls.jsx";
+import ImageModal from "./components/ImageModal.jsx";
 import ProgressIndicator from "./components/ProgressIndicator.jsx";
 import SciFiBackground from "./components/SciFiBackground.jsx";
 import Slide from "./components/Slide.jsx";
@@ -9,6 +10,7 @@ import { slides } from "./data/slides.js";
 export default function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [selectedFigure, setSelectedFigure] = useState(null);
   const deckRef = useRef(null);
 
   const currentSlide = slides[currentIndex];
@@ -49,16 +51,24 @@ export default function App() {
       const key = event.key.toLowerCase();
 
       if (key === "arrowright" || key === " ") {
+        if (selectedFigure) return;
         event.preventDefault();
         goNext();
       }
 
       if (key === "arrowleft") {
+        if (selectedFigure) return;
         event.preventDefault();
         goPrevious();
       }
 
+      if (key === "escape" && selectedFigure) {
+        event.preventDefault();
+        setSelectedFigure(null);
+      }
+
       if (key === "f") {
+        if (selectedFigure) return;
         event.preventDefault();
         toggleFullscreen();
       }
@@ -66,7 +76,7 @@ export default function App() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [goNext, goPrevious, toggleFullscreen]);
+  }, [goNext, goPrevious, selectedFigure, toggleFullscreen]);
 
   const deckMeta = useMemo(
     () => ({
@@ -83,7 +93,7 @@ export default function App() {
       className="relative min-h-screen overflow-x-hidden bg-ink text-white antialiased lg:h-screen lg:overflow-hidden"
       aria-label="Web Security Awareness Presentation"
     >
-      <SciFiBackground />
+      <SciFiBackground variant={currentSlide.background} />
 
       <ProgressIndicator
         current={deckMeta.currentNumber}
@@ -92,7 +102,7 @@ export default function App() {
       />
 
       <AnimatePresence mode="wait">
-        <Slide key={currentSlide.id} slide={currentSlide} />
+        <Slide key={currentSlide.id} slide={currentSlide} onOpenImage={setSelectedFigure} />
       </AnimatePresence>
 
       <Controls
@@ -103,6 +113,8 @@ export default function App() {
         onNext={goNext}
         onFullscreen={toggleFullscreen}
       />
+
+      <ImageModal figure={selectedFigure} onClose={() => setSelectedFigure(null)} />
     </main>
   );
 }

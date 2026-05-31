@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import ComparisonGrid from "./ComparisonGrid.jsx";
 import DiagramFlow from "./DiagramFlow.jsx";
+import FigureGallery from "./FigureGallery.jsx";
 
 const accentText = {
   cyan: "text-cyan",
@@ -74,7 +75,7 @@ const slideMotion = {
 
 function Badge({ children, accent }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-slate-200 shadow-neon backdrop-blur-xl">
+    <div className="hud-badge inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-slate-200 shadow-neon backdrop-blur-xl">
       <ScanLine size={14} className={accentText[accent]} />
       {children}
     </div>
@@ -93,7 +94,7 @@ function PointList({ points, accent }) {
           className="grid grid-cols-[auto_1fr] items-start gap-3 text-sm leading-6 text-slate-300 md:text-base"
         >
           <span
-            className={`mt-2 h-2 w-2 rounded-full bg-gradient-to-r ${accentGradient[accent]} shadow-neon`}
+            className={`signal-dot mt-2 h-2 w-2 rounded-full bg-gradient-to-r ${accentGradient[accent]} shadow-neon`}
             aria-hidden="true"
           />
           <span>{point}</span>
@@ -111,7 +112,8 @@ function IconCard({ card, index, accent }) {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.16 + index * 0.08, duration: 0.38 }}
-      className="relative overflow-hidden rounded-md border border-white/10 bg-white/[0.055] p-4 shadow-violet backdrop-blur-xl"
+      style={{ animationDelay: `${index * 0.45}s` }}
+      className="floating-panel relative overflow-hidden rounded-md border border-white/10 bg-white/[0.055] p-4 shadow-violet backdrop-blur-xl"
     >
       <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accentGradient[accent]}`} />
       <div className="flex items-start gap-3">
@@ -133,7 +135,7 @@ function CoverVisual({ slide, accent }) {
       initial={{ opacity: 0, scale: 0.94, rotateX: 8 }}
       animate={{ opacity: 1, scale: 1, rotateX: 0 }}
       transition={{ delay: 0.18, duration: 0.6 }}
-      className="relative min-h-[430px] overflow-hidden rounded-md border border-cyan-300/20 bg-white/[0.045] p-6 shadow-neon backdrop-blur-xl"
+      className="floating-panel hero-panel relative min-h-[430px] overflow-hidden rounded-md border border-cyan-300/20 bg-white/[0.045] p-6 shadow-neon backdrop-blur-xl"
     >
       <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accentGradient[accent]}`} />
       <div className="absolute inset-5 rounded-md border border-white/10" />
@@ -152,7 +154,8 @@ function CoverVisual({ slide, accent }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 + index * 0.1, duration: 0.35 }}
-              className="rounded-md border border-white/10 bg-ink/55 px-3 py-3 text-sm font-semibold text-slate-200"
+              style={{ animationDelay: `${index * 0.3}s` }}
+              className="mini-bounce rounded-md border border-white/10 bg-ink/55 px-3 py-3 text-sm font-semibold text-slate-200"
             >
               {item}
             </motion.div>
@@ -194,7 +197,8 @@ function ImpactVisual({ points, accent }) {
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.16 + index * 0.07, duration: 0.35 }}
-            className="relative flex items-center gap-4 overflow-hidden rounded-md border border-white/10 bg-white/[0.052] p-4 backdrop-blur-xl"
+            style={{ animationDelay: `${index * 0.34}s` }}
+            className="floating-panel relative flex items-center gap-4 overflow-hidden rounded-md border border-white/10 bg-white/[0.052] p-4 backdrop-blur-xl"
           >
             <div className={`absolute bottom-0 left-0 top-0 w-1 bg-gradient-to-b ${accentGradient[accent]}`} />
             <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-md bg-white/10 ${accentText[accent]}`}>
@@ -214,7 +218,7 @@ function TimelineVisual({ cards = [], accent }) {
       <div className={`absolute bottom-7 left-5 top-7 w-px bg-gradient-to-b ${accentGradient[accent]}`} />
       {cards.map((card, index) => (
         <div key={card.title} className="relative pl-10">
-          <span className={`absolute left-[14px] top-5 h-4 w-4 rounded-full bg-gradient-to-r ${accentGradient[accent]} shadow-neon`} />
+          <span className={`signal-dot absolute left-[14px] top-5 h-4 w-4 rounded-full bg-gradient-to-r ${accentGradient[accent]} shadow-neon`} />
           <IconCard card={card} index={index} accent={accent} />
         </div>
       ))}
@@ -228,7 +232,7 @@ function ClosingVisual({ slide, accent }) {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.18, duration: 0.55 }}
-      className="relative min-h-[360px] overflow-hidden rounded-md border border-cyan-300/20 bg-white/[0.05] p-8 shadow-neon backdrop-blur-xl"
+      className="floating-panel hero-panel relative min-h-[360px] overflow-hidden rounded-md border border-cyan-300/20 bg-white/[0.05] p-8 shadow-neon backdrop-blur-xl"
     >
       <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accentGradient[accent]}`} />
       <div className="absolute -right-10 -top-10 h-36 w-36 rotate-45 border border-cyan/20" />
@@ -239,7 +243,7 @@ function ClosingVisual({ slide, accent }) {
         <div className="mt-8 grid gap-3 text-sm text-slate-300">
           {(slide.highlights ?? []).map((label) => (
             <div key={label} className="flex items-center gap-3">
-              <span className={`h-px w-10 bg-gradient-to-r ${accentGradient[accent]}`} />
+              <span className={`energy-line h-px w-10 bg-gradient-to-r ${accentGradient[accent]}`} />
               <span>{label}</span>
             </div>
           ))}
@@ -249,7 +253,11 @@ function ClosingVisual({ slide, accent }) {
   );
 }
 
-function VisualPanel({ slide, accent }) {
+function VisualPanel({ slide, accent, onOpenImage }) {
+  if (slide.figures?.length) {
+    return <FigureGallery figures={slide.figures} onOpenImage={onOpenImage} />;
+  }
+
   if (slide.visualType === "cover") {
     return <CoverVisual slide={slide} accent={accent} />;
   }
@@ -277,7 +285,7 @@ function VisualPanel({ slide, accent }) {
   return <CardsVisual cards={slide.cards} accent={accent} />;
 }
 
-export default function Slide({ slide }) {
+export default function Slide({ slide, onOpenImage }) {
   const accent = slide.accent ?? "cyan";
 
   return (
@@ -297,7 +305,7 @@ export default function Slide({ slide }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08, duration: 0.45 }}
-            className="mt-6 max-w-4xl text-4xl font-black leading-tight text-white md:text-5xl xl:text-6xl"
+            className="kinetic-title mt-6 max-w-4xl text-4xl font-black leading-tight text-white md:text-5xl xl:text-6xl"
           >
             {slide.title}
           </motion.h1>
@@ -315,7 +323,7 @@ export default function Slide({ slide }) {
         </div>
 
         <div className="min-w-0">
-          <VisualPanel slide={slide} accent={accent} />
+          <VisualPanel slide={slide} accent={accent} onOpenImage={onOpenImage} />
         </div>
       </div>
     </motion.section>

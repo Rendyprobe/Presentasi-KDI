@@ -7,13 +7,41 @@ export const slides = [
     visualType: "cover",
     accent: "cyan",
     background: "stars",
-    points: [
-      "Artikel ilmiah berbasis studi implementasi aplikasi Probyte.",
-      "Fokus pada pengujian keamanan web menggunakan pendekatan black-box.",
-      "Materi disajikan defensif tanpa menampilkan payload eksploitasi siap pakai.",
-    ],
-    highlights: ["Probyte", "OWASP WSTG", "Secure Coding"],
+    points: [],
+    highlights: ["Probyte", "WSTG Reference", "Secure Coding"],
     quote: "Validate Inputs. Encode Outputs. Secure Transactions.",
+  },
+  {
+    id: "team",
+    title: "Anggota Tim",
+    subtitle: "Tim penyusun presentasi Probyte.",
+    badge: "Research Team",
+    visualType: "team",
+    accent: "violet",
+    background: "neural",
+    points: [],
+    members: [
+      {
+        name: "Rendy Syahputra Riyadi",
+        nim: "25051204307",
+        photo: "https://siakadu.unesa.ac.id/photo/fotomhs/25051204307.jpg",
+      },
+      {
+        name: "Mirza Azmina",
+        nim: "25051204311",
+        photo: "https://siakadu.unesa.ac.id/photo/fotomhs/25051204311.jpg",
+      },
+      {
+        name: "Dewa Nazwa Marna Putra",
+        nim: "25051204367",
+        photo: "https://siakadu.unesa.ac.id/photo/fotomhs/25051204367.jpg",
+      },
+      {
+        name: "Oktavia Rahma Widjianti",
+        nim: "25051204336",
+        photo: "https://siakadu.unesa.ac.id/photo/fotomhs/25051204336.jpg",
+      },
+    ],
   },
   {
     id: 2,
@@ -73,7 +101,7 @@ export const slides = [
     points: [
       "Mengimplementasikan aplikasi Probyte berbasis web sebagai sistem penjualan akun premium.",
       "Mengidentifikasi titik input kritis yang berpotensi menjadi celah SQL Injection dan XSS.",
-      "Menguji keamanan aplikasi berdasarkan OWASP Testing Guide v4.2.",
+      "Menguji keamanan aplikasi dengan mengacu pada OWASP Web Security Testing Guide v4.2.",
       "Menyusun rekomendasi praktis untuk pengembang aplikasi penjualan digital.",
     ],
     cards: [
@@ -109,24 +137,16 @@ export const slides = [
     ],
     figures: [
       {
-        src: "/article-figures/extracted-02.png",
+        src: "/article-figures/workflow-admin-complete.png",
         title: "Admin Workflow",
-        caption: "Activity diagram admin workflow - bagian autentikasi.",
+        caption: "Activity diagram admin workflow lengkap - autentikasi, pesanan, stok, dan produk.",
+        orientation: "portrait",
       },
       {
-        src: "/article-figures/extracted-03.png",
-        title: "Admin Modules",
-        caption: "Activity diagram admin workflow - pesanan, stok, dan produk.",
-      },
-      {
-        src: "/article-figures/extracted-04.png",
-        title: "Buyer Catalog Flow",
-        caption: "Activity diagram pembeli - pemilihan produk dan validasi stok.",
-      },
-      {
-        src: "/article-figures/extracted-05.png",
-        title: "Buyer Payment Flow",
-        caption: "Activity diagram pembeli - pembayaran dan pengiriman akun.",
+        src: "/article-figures/workflow-buyer-complete.png",
+        title: "Buyer Workflow",
+        caption: "Activity diagram pembeli lengkap - katalog, validasi stok, pembayaran, dan pengiriman akun.",
+        orientation: "portrait",
       },
     ],
     diagram: {
@@ -154,7 +174,7 @@ export const slides = [
   {
     id: 6,
     title: "Metodologi Penelitian",
-    subtitle: "Pendekatan experimental black-box penetration testing mengikuti OWASP Testing Guide v4.2.",
+    subtitle: "Pendekatan experimental black-box penetration testing mengacu pada OWASP Web Security Testing Guide v4.2.",
     badge: "Method",
     visualType: "timeline",
     accent: "violet",
@@ -178,7 +198,7 @@ export const slides = [
       {
         icon: "Activity",
         title: "3. Security Testing",
-        body: "Menjalankan pengujian manual dan otomatis sesuai skenario OWASP.",
+        body: "Menjalankan pengujian manual dan otomatis pada skenario input validation yang relevan dengan OWASP WSTG.",
       },
       {
         icon: "ShieldCheck",
@@ -231,7 +251,19 @@ export const slides = [
       "Burp Suite digunakan untuk mengamati dan mengulang request HTTP secara manual.",
       "SQLMap digunakan untuk mendeteksi indikasi SQL Injection pada parameter terpilih.",
       "OWASP ZAP dan Dalfox membantu pemetaan serta validasi risiko XSS.",
-      "Payload eksploitasi pada artikel tidak ditampilkan ulang dalam presentasi ini; skenario dibahas secara aman.",
+      "Screenshot pengujian ditampilkan sebagai evidence untuk memperjelas alur validasi.",
+    ],
+    figures: [
+      {
+        src: "/article-figures/pentest-burp-repeater-raw.png",
+        title: "Burp Repeater Validation",
+        caption: "Request uji dikirim ulang secara manual dan respons defensif tetap terlihat.",
+      },
+      {
+        src: "/article-figures/pentest-sqlmap-summary-raw.png",
+        title: "sqlmap Scan Evidence",
+        caption: "Pemindaian otomatis pada endpoint terpilih untuk memvalidasi indikasi SQL Injection secara terkontrol.",
+      },
     ],
     diagram: {
       lanes: [
@@ -299,9 +331,14 @@ export const slides = [
     ],
     figures: [
       {
-        src: "/article-figures/figure-admin-login-safe.png",
+        src: "/article-figures/figure-admin-login-raw.png",
         title: "Admin Login Test Evidence",
-        caption: "Screenshot pengujian pada form login admin; input uji dimasking untuk presentasi defensif.",
+        caption: "Screenshot pengujian pada form login admin dengan input uji yang digunakan saat validasi.",
+      },
+      {
+        src: "/article-figures/pentest-burp-checkout-raw.png",
+        title: "Burp Checkout Validation",
+        caption: "Request checkout diuji ulang melalui Burp Repeater untuk melihat respons validasi API.",
       },
     ],
     cards: [
@@ -335,6 +372,18 @@ export const slides = [
       "Scanner dan pengujian manual digunakan untuk memvalidasi apakah input dapat dieksekusi oleh browser.",
       "Output encoding dan sanitasi mencegah input tidak tepercaya berubah menjadi instruksi script.",
       "Hasil akhir artikel menyatakan tidak ditemukan XSS yang dapat dieksploitasi pada titik uji kritis.",
+    ],
+    figures: [
+      {
+        src: "/article-figures/pentest-dalfox-warranty-raw.png",
+        title: "Dalfox Warranty Scan",
+        caption: "Pemindaian XSS otomatis pada endpoint klaim garansi dengan hasil Issues: 0.",
+      },
+      {
+        src: "/article-figures/pentest-xss-browser-manual-raw.png",
+        title: "Manual Browser XSS Check",
+        caption: "Pengujian langsung pada form klaim garansi; aplikasi menampilkan validasi invoice tidak valid tanpa crash atau eksekusi script.",
+      },
     ],
     cards: [
       {
@@ -431,7 +480,7 @@ export const slides = [
   {
     id: 14,
     title: "Kesimpulan",
-    subtitle: "Pengujian black-box berbasis OWASP menunjukkan Probyte memiliki ketahanan yang baik terhadap SQL Injection dan XSS pada skenario yang diuji.",
+    subtitle: "Pengujian black-box yang mengacu pada OWASP WSTG menunjukkan Probyte memiliki ketahanan yang baik terhadap SQL Injection dan XSS pada skenario yang diuji.",
     badge: "Closing",
     visualType: "closing",
     accent: "cyan",
@@ -441,7 +490,35 @@ export const slides = [
       "Tidak ditemukan kerentanan SQL Injection atau XSS yang dapat dieksploitasi pada titik uji kritis.",
       "Keamanan tetap perlu diuji ulang secara berkala karena sistem dan ancaman terus berubah.",
     ],
-    highlights: ["OWASP-Based Testing", "No Exploitable Findings", "Continuous Security"],
+    highlights: ["WSTG-Referenced Testing", "No Exploitable Findings", "Continuous Security"],
     quote: "Secure the Flow. Validate the Data. Protect the User.",
+  },
+  {
+    id: 15,
+    title: "Bukti Submit Artikel",
+    subtitle: "Artikel telah disubmit ke Journal of Electrical Engineering and Computer (JEECOM).",
+    badge: "Submission Evidence",
+    visualType: "submission",
+    accent: "amber",
+    background: "scanner",
+    points: [
+      "Platform: eJournal Universitas Nurul Jadid.",
+      "Jurnal: Journal of Electrical Engineering and Computer (JEECOM).",
+      "Submission ID: 15642.",
+      "Status: Awaiting assignment.",
+      "Tanggal submit: May 31, 2026 - 09:42 PM.",
+    ],
+    figures: [
+      {
+        src: "/article-figures/submission-active.png",
+        title: "Active Submissions",
+        caption: "Daftar active submissions pada dashboard author JEECOM.",
+      },
+      {
+        src: "/article-figures/submission-summary.png",
+        title: "Submission Summary",
+        caption: "Ringkasan submission #15642 dengan status awaiting assignment.",
+      },
+    ],
   },
 ];

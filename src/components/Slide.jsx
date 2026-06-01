@@ -226,6 +226,57 @@ function TimelineVisual({ cards = [], accent }) {
   );
 }
 
+function getInitials(name) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
+function TeamVisual({ members = [], accent }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {members.map((member, index) => (
+        <motion.article
+          key={member.name}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.14 + index * 0.08, duration: 0.38 }}
+          className="floating-panel relative overflow-hidden rounded-md border border-white/10 bg-white/[0.055] p-4 shadow-violet backdrop-blur-xl"
+        >
+          <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accentGradient[accent]}`} />
+          <div className="flex items-start gap-4">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-white/15 bg-white/10 shadow-neon">
+              <div
+                className={`absolute inset-0 grid place-items-center bg-gradient-to-br ${accentGradient[accent]} text-2xl font-black text-ink`}
+                aria-hidden="true"
+              >
+                {getInitials(member.name)}
+              </div>
+              {member.photo ? (
+                <img
+                  src={member.photo}
+                  alt={`Foto ${member.name}`}
+                  className="relative h-full w-full object-cover"
+                  loading="eager"
+                />
+              ) : null}
+            </div>
+            <div className="min-w-0">
+              <p className="text-base font-bold leading-6 text-white">{member.name}</p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">NIM</p>
+              <p className="mt-1 text-sm font-semibold leading-5 text-slate-200">{member.nim}</p>
+            </div>
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  );
+}
+
 function ClosingVisual({ slide, accent }) {
   return (
     <motion.div
@@ -254,7 +305,7 @@ function ClosingVisual({ slide, accent }) {
 }
 
 function VisualPanel({ slide, accent, onOpenImage }) {
-  if (slide.figures?.length) {
+  if (slide.figures?.length && slide.visualType !== "submission") {
     return <FigureGallery figures={slide.figures} onOpenImage={onOpenImage} />;
   }
 
@@ -276,6 +327,14 @@ function VisualPanel({ slide, accent, onOpenImage }) {
 
   if (slide.visualType === "timeline") {
     return <TimelineVisual cards={slide.cards} accent={accent} />;
+  }
+
+  if (slide.visualType === "team") {
+    return <TeamVisual members={slide.members} accent={accent} />;
+  }
+
+  if (slide.visualType === "submission") {
+    return <FigureGallery figures={slide.figures} onOpenImage={onOpenImage} />;
   }
 
   if (slide.visualType === "closing") {
@@ -319,7 +378,7 @@ export default function Slide({ slide, onOpenImage }) {
             {slide.subtitle}
           </motion.p>
 
-          <PointList points={slide.points} accent={accent} />
+          {slide.points?.length ? <PointList points={slide.points} accent={accent} /> : null}
         </div>
 
         <div className="min-w-0">

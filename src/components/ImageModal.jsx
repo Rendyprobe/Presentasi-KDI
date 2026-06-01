@@ -57,11 +57,11 @@ export default function ImageModal({ figure, onClose }) {
               </button>
             </div>
 
-            <div className="grid min-h-0 flex-1 place-items-center bg-black/25 p-3">
+            <div className="min-h-0 flex-1 overflow-auto bg-black/25 p-3">
               <img
                 src={figure.src}
                 alt={figure.caption ?? figure.title}
-                className="max-h-[76vh] max-w-full rounded-sm object-contain"
+                className="mx-auto max-w-full rounded-sm object-contain"
               />
             </div>
 

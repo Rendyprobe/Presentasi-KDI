@@ -46,20 +46,27 @@ export default function DiagramFlow({ diagram, accentClass }) {
             {lane.steps.map((step, index) => {
               const Icon = icons[step.icon] ?? ShieldCheck;
               const isLast = index === lane.steps.length - 1;
+              const labelWords = step.label.split(" ");
 
               return (
                 <div key={`${lane.label}-${step.label}`} className="grid gap-3 md:grid-cols-[1fr_auto]">
                   <div
-                    className="mini-bounce relative min-h-[112px] overflow-hidden rounded-md border border-cyan-300/20 bg-ink/60 p-4"
+                    className="mini-bounce relative min-h-[112px] overflow-hidden rounded-md border border-cyan-300/20 bg-ink/60 p-3"
                     style={{ animationDelay: `${index * 0.24}s` }}
                   >
                     <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accentClass}`} />
-                    <div className="flex h-full flex-col justify-between gap-4">
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-white/10 bg-white/10 text-cyan">
-                          <Icon size={20} />
+                    <div className="flex h-full min-w-0 flex-col justify-between gap-3">
+                      <div className="flex min-w-0 flex-col items-center justify-center gap-2 text-center">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/10 bg-white/10 text-cyan">
+                          <Icon size={18} />
                         </span>
-                        <p className="text-base font-semibold text-white">{step.label}</p>
+                        <p className="text-sm font-semibold leading-5 text-white xl:text-base">
+                          {labelWords.map((word) => (
+                            <span key={word} className="block whitespace-nowrap">
+                              {word}
+                            </span>
+                          ))}
+                        </p>
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                         <div className={`h-full rounded-full bg-gradient-to-r ${accentClass}`} />

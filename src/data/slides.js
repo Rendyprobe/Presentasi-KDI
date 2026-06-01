@@ -29,7 +29,7 @@ export const slides = [
       {
         name: "Mirza Azmina",
         nim: "25051204311",
-        photo: "https://siakadu.unesa.ac.id/photo/fotomhs/25051204311.jpg",
+        photo: "https://siakadu.unesa.ac.id/photo/fotomhs/24111814058.jpg",
       },
       {
         name: "Dewa Nazwa Marna Putra",
